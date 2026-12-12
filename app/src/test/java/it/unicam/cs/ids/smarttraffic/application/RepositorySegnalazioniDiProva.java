@@ -5,6 +5,7 @@ import java.util.List;
 import it.unicam.cs.ids.smarttraffic.core.Segnalazione;
 import it.unicam.cs.ids.smarttraffic.core.StatoSegnalazione;
 
+// Repository in memoria usato solo nei test. L'implementazione vera andrà in infrastructure.
 public class RepositorySegnalazioniDiProva implements RepositorySegnalazioni {
 
     private final List<Segnalazione> segnalazioniSalvate;
