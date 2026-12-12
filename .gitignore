@@ -9,3 +9,6 @@ build
 
 vpp/SmartTraffic.vpp.bak_000f
 vpp/SmartTraffic.vux
+
+.idea/
+*.iml
