@@ -14,7 +14,7 @@ import it.unicam.cs.ids.smarttraffic.core.Segnalazione;
 import it.unicam.cs.ids.smarttraffic.core.StatoSegnalazione;
 import it.unicam.cs.ids.smarttraffic.core.TrattoStradale;
 
-class GestoreSegnalazioniTest {
+public class GestoreSegnalazioniTest {
 
     private List<Segnalazione> segnalazioniSalvate;
     private TrattoStradale tratto;
@@ -40,7 +40,7 @@ class GestoreSegnalazioniTest {
         datiMappa = Optional.of("mappa");
         gestore = new GestoreSegnalazioni(
                 new Cittadino("Marco"),
-                segnalazioniSalvate::add,
+                new RepositorySegnalazioniDiProva(segnalazioniSalvate),
                 () -> List.of(tratto),
                 cartografia);
     }
