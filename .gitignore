@@ -6,3 +6,6 @@ build
 
 # Ignore Kotlin plugin data
 .kotlin
+
+vpp/SmartTraffic.vpp.bak_000f
+vpp/SmartTraffic.vux
