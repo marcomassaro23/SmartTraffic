@@ -5,7 +5,7 @@ package it.unicam.cs.ids.smarttraffic;
 
 public class App {
     public String getGreeting() {
-        return "Hello Manuel!";
+        return "FEDAYN!";
     }
 
     public static void main(String[] args) {
