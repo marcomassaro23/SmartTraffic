@@ -8,7 +8,8 @@ public class Segnalazione {
     private final TrattoStradale tratto;
     private final Categoria categoria;
     private final String descrizione;
-    private final StatoSegnalazione stato = StatoSegnalazione.INVIATA;
+    private StatoSegnalazione stato = StatoSegnalazione.INVIATA;
+    private OperatoreDellaViabilita operatore;
 
     public Segnalazione(Cittadino cittadino, TrattoStradale tratto,
             Categoria categoria, String descrizione) {
@@ -25,9 +26,20 @@ public class Segnalazione {
         return descrizione;
     }
 
+    public boolean prendiInCarico(OperatoreDellaViabilita operatore) {
+        Objects.requireNonNull(operatore, "L'operatore è obbligatorio");
+        if (stato != StatoSegnalazione.INVIATA) {
+            return false;
+        }
+        this.operatore = operatore;
+        stato = StatoSegnalazione.IN_VERIFICA;
+        return true;
+    }
+
     public Cittadino getCittadino() { return cittadino; }
     public TrattoStradale getTratto() { return tratto; }
     public Categoria getCategoria() { return categoria; }
     public String getDescrizione() { return descrizione; }
     public StatoSegnalazione getStato() { return stato; }
+    public OperatoreDellaViabilita getOperatore() { return operatore; }
 }
