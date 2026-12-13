@@ -2,6 +2,9 @@ package it.unicam.cs.ids.smarttraffic.core;
 
 import java.util.Objects;
 
+import lombok.Getter;
+
+@Getter
 public class Segnalazione {
 
     private final Cittadino cittadino;
@@ -50,11 +53,4 @@ public class Segnalazione {
         }
         stato = esito;
     }
-
-    public Cittadino getCittadino() { return cittadino; }
-    public TrattoStradale getTratto() { return tratto; }
-    public Categoria getCategoria() { return categoria; }
-    public String getDescrizione() { return descrizione; }
-    public StatoSegnalazione getStato() { return stato; }
-    public OperatoreDellaViabilita getOperatore() { return operatore; }
 }
