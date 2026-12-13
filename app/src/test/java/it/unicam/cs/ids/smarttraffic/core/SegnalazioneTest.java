@@ -71,4 +71,44 @@ public class SegnalazioneTest {
         assertFalse(segnalazione.prendiInCarico(new OperatoreDellaViabilita("Sara")));
         assertEquals(primo, segnalazione.getOperatore());
     }
+
+    private Segnalazione creaSegnalazioneInVerifica() {
+        Segnalazione segnalazione = creaSegnalazione("Tamponamento");
+        segnalazione.prendiInCarico(new OperatoreDellaViabilita("Andrea"));
+        return segnalazione;
+    }
+
+    @Test
+    void risoluzione() {
+        Segnalazione segnalazione = creaSegnalazioneInVerifica();
+
+        segnalazione.risolvi();
+
+        assertEquals(StatoSegnalazione.RISOLTA, segnalazione.getStato());
+    }
+
+    @Test
+    void rifiuto() {
+        Segnalazione segnalazione = creaSegnalazioneInVerifica();
+
+        segnalazione.respingi();
+
+        assertEquals(StatoSegnalazione.RESPINTA, segnalazione.getStato());
+    }
+
+    @Test
+    void nonSiRisolveSeNonInVerifica() {
+        Segnalazione segnalazione = creaSegnalazione("Tamponamento");
+
+        assertThrows(IllegalStateException.class, segnalazione::risolvi);
+        assertEquals(StatoSegnalazione.INVIATA, segnalazione.getStato());
+    }
+
+    @Test
+    void nonSiRespingeSeNonInVerifica() {
+        Segnalazione segnalazione = creaSegnalazione("Tamponamento");
+
+        assertThrows(IllegalStateException.class, segnalazione::respingi);
+        assertEquals(StatoSegnalazione.INVIATA, segnalazione.getStato());
+    }
 }

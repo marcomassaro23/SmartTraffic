@@ -18,6 +18,7 @@ import it.unicam.cs.ids.smarttraffic.core.TrattoStradale;
 public class GestoreVerificheTest {
 
     private Cittadino cittadino;
+    private OperatoreDellaViabilita operatore;
     private Segnalazione segnalazione;
     private List<Notifica> notificheInviate;
     private boolean notificheRaggiungibili;
@@ -26,12 +27,13 @@ public class GestoreVerificheTest {
     @BeforeEach
     void preparaDati() {
         cittadino = new Cittadino("Marco");
+        operatore = new OperatoreDellaViabilita("Luca");
         segnalazione = new Segnalazione(
                 cittadino, new TrattoStradale("Via Roma"), Categoria.OSTACOLO, "Albero sulla strada");
         notificheInviate = new ArrayList<>();
         notificheRaggiungibili = true;
         gestore = new GestoreVerifiche(
-                new OperatoreDellaViabilita("Luca"),
+                operatore,
                 new RepositorySegnalazioniDiProva(new ArrayList<>(List.of(segnalazione))),
                 notifica -> {
                     if (notificheRaggiungibili) {
@@ -84,5 +86,77 @@ public class GestoreVerificheTest {
 
         assertThrows(NullPointerException.class, () -> gestore.prendiInCarico());
         assertEquals(StatoSegnalazione.INVIATA, segnalazione.getStato());
+    }
+
+    @Test
+    void elencaLeSegnalazioniInVerifica() {
+        segnalazione.prendiInCarico(operatore);
+
+        assertEquals(List.of(segnalazione), gestore.elencaSegnalazioniInVerifica());
+    }
+
+    @Test
+    void nonElencaQuelleDiAltriOperatori() {
+        segnalazione.prendiInCarico(new OperatoreDellaViabilita("Sara"));
+
+        assertTrue(gestore.elencaSegnalazioniInVerifica().isEmpty());
+    }
+
+    @Test
+    void concludeComeRisolta() {
+        segnalazione.prendiInCarico(operatore);
+
+        gestore.concludiVerifica(StatoSegnalazione.RISOLTA);
+
+        assertEquals(StatoSegnalazione.RISOLTA, segnalazione.getStato());
+    }
+
+    @Test
+    void concludeComeRespinta() {
+        segnalazione.prendiInCarico(operatore);
+
+        gestore.concludiVerifica(StatoSegnalazione.RESPINTA);
+
+        assertEquals(StatoSegnalazione.RESPINTA, segnalazione.getStato());
+    }
+
+    @Test
+    void avvisaIlCittadinoDellEsito() {
+        segnalazione.prendiInCarico(operatore);
+
+        gestore.concludiVerifica(StatoSegnalazione.RISOLTA);
+
+        assertEquals(1, notificheInviate.size());
+        assertEquals(cittadino, notificheInviate.get(0).destinatario());
+    }
+
+    @Test
+    void rifiutaUnEsitoNonValido() {
+        segnalazione.prendiInCarico(operatore);
+
+        assertThrows(IllegalArgumentException.class,
+                () -> gestore.concludiVerifica(StatoSegnalazione.INVIATA));
+        assertEquals(StatoSegnalazione.IN_VERIFICA, segnalazione.getStato());
+    }
+
+    @Test
+    void esitoMantenutoSeLeNotificheNonSonoRaggiungibili() {
+        segnalazione.prendiInCarico(operatore);
+        notificheRaggiungibili = false;
+
+        gestore.concludiVerifica(StatoSegnalazione.RISOLTA);
+
+        assertEquals(StatoSegnalazione.RISOLTA, segnalazione.getStato());
+        assertEquals(1, gestore.getNotificheDaInviare().size());
+    }
+
+    @Test
+    void seAnnulloDevoRiselezionarePrimaDiConcludere() {
+        segnalazione.prendiInCarico(operatore);
+        gestore.annullaOperazione();
+
+        assertThrows(NullPointerException.class,
+                () -> gestore.concludiVerifica(StatoSegnalazione.RISOLTA));
+        assertEquals(StatoSegnalazione.IN_VERIFICA, segnalazione.getStato());
     }
 }
