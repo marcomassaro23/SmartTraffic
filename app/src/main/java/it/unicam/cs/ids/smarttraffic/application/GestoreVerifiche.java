@@ -29,6 +29,12 @@ public class GestoreVerifiche {
         return repositorySegnalazioni.cercaPerStato(StatoSegnalazione.INVIATA);
     }
 
+    public List<Segnalazione> elencaSegnalazioniInVerifica() {
+        return repositorySegnalazioni.cercaPerStato(StatoSegnalazione.IN_VERIFICA).stream()
+                .filter(segnalazione -> operatore.equals(segnalazione.getOperatore()))
+                .toList();
+    }
+
     public void selezionaSegnalazione(Segnalazione segnalazione) {
         segnalazioneSelezionata = segnalazione;
     }
@@ -41,6 +47,13 @@ public class GestoreVerifiche {
         repositorySegnalazioni.salva(segnalazioneSelezionata);
         avvisaCittadino("La tua segnalazione è stata presa in carico");
         return true;
+    }
+
+    public void concludiVerifica(StatoSegnalazione esito) {
+        Objects.requireNonNull(segnalazioneSelezionata, "Nessuna segnalazione selezionata");
+        esito.applicaEsito(segnalazioneSelezionata);
+        repositorySegnalazioni.salva(segnalazioneSelezionata);
+        avvisaCittadino("La verifica è conclusa: la tua segnalazione è " + esito.name().toLowerCase());
     }
 
     public void annullaOperazione() { segnalazioneSelezionata = null; }
