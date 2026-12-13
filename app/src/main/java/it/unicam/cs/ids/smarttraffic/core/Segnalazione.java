@@ -36,6 +36,21 @@ public class Segnalazione {
         return true;
     }
 
+    public void risolvi() {
+        concludiVerifica(StatoSegnalazione.RISOLTA);
+    }
+
+    public void respingi() {
+        concludiVerifica(StatoSegnalazione.RESPINTA);
+    }
+
+    private void concludiVerifica(StatoSegnalazione esito) {
+        if (stato != StatoSegnalazione.IN_VERIFICA) {
+            throw new IllegalStateException("La segnalazione non è in verifica");
+        }
+        stato = esito;
+    }
+
     public Cittadino getCittadino() { return cittadino; }
     public TrattoStradale getTratto() { return tratto; }
     public Categoria getCategoria() { return categoria; }
