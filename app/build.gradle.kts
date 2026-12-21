@@ -34,7 +34,7 @@ java {
 
 application {
     // Define the main class for the application.
-    mainClass = "org.example.App"
+    mainClass = "it.unicam.cs.ids.smarttraffic.App"
 }
 
 tasks.named<Test>("test") {
