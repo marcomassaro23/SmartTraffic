@@ -1,7 +1,10 @@
 package it.unicam.cs.ids.smarttraffic;
 
+import lombok.Getter;
+
 import java.util.Objects;
 
+@Getter
 public class TrattoStradale {
     private final String nome;
     private StatoTratto stato = StatoTratto.REGOLARE;
