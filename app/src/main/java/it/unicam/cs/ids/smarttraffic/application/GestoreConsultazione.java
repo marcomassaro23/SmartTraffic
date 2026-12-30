@@ -1,4 +1,10 @@
-package it.unicam.cs.ids.smarttraffic;
+package it.unicam.cs.ids.smarttraffic.application;
+
+import it.unicam.cs.ids.smarttraffic.core.Avviso;
+import it.unicam.cs.ids.smarttraffic.core.Chiusura;
+import it.unicam.cs.ids.smarttraffic.core.DettagliTratto;
+import it.unicam.cs.ids.smarttraffic.core.Mappa;
+import it.unicam.cs.ids.smarttraffic.core.TrattoStradale;
 
 import java.util.List;
 import java.util.Objects;

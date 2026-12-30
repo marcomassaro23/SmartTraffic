@@ -1,4 +1,4 @@
-package it.unicam.cs.ids.smarttraffic;
+package it.unicam.cs.ids.smarttraffic.core;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
