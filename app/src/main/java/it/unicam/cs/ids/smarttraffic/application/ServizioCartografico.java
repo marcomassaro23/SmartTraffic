@@ -1,4 +1,4 @@
-package it.unicam.cs.ids.smarttraffic;
+package it.unicam.cs.ids.smarttraffic.application;
 
 import java.util.List;
 import java.util.Optional;

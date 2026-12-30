@@ -1,4 +1,10 @@
-package it.unicam.cs.ids.smarttraffic;
+package it.unicam.cs.ids.smarttraffic.application;
+
+import it.unicam.cs.ids.smarttraffic.core.Intervento;
+import it.unicam.cs.ids.smarttraffic.core.Segnalazione;
+import it.unicam.cs.ids.smarttraffic.core.StatoIntervento;
+import it.unicam.cs.ids.smarttraffic.core.StatoSegnalazione;
+import it.unicam.cs.ids.smarttraffic.core.TrattoStradale;
 
 import java.util.ArrayList;
 import java.util.List;
