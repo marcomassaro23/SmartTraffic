@@ -11,7 +11,8 @@ public class Segnalazione {
     private final TrattoStradale tratto;
     private final Categoria categoria;
     private final String descrizione;
-    private final StatoSegnalazione stato;
+    private StatoSegnalazione stato;
+    private OperatoreDellaViabilita operatore;
 
     public Segnalazione(Cittadino cittadino, TrattoStradale tratto, Categoria categoria, String descrizione) {
         this.cittadino = Objects.requireNonNull(cittadino, "Il cittadino è obbligatorio");
@@ -22,5 +23,15 @@ public class Segnalazione {
         }
         this.descrizione = descrizione;
         this.stato = StatoSegnalazione.INVIATA;
+    }
+
+    public boolean prendiInCarico(OperatoreDellaViabilita operatore) {
+        Objects.requireNonNull(operatore, "L'operatore della viabilità è obbligatorio");
+        if (stato != StatoSegnalazione.INVIATA) {
+            return false;
+        }
+        this.operatore = operatore;
+        this.stato = StatoSegnalazione.IN_VERIFICA;
+        return true;
     }
 }
